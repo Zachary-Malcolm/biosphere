@@ -72,13 +72,15 @@ export function mitoOuterGeometry() {
   return new THREE.CapsuleGeometry(0.5, 1.1, 10, 28, 1);
 }
 
-/** Cristae as alternating shelves that reach in from either side of the inner membrane. */
+/** Cristae as rounded, alternating shelves that reach in from either side of the inner membrane. */
 export function mitoCristaeGeometry() {
   const parts: THREE.BufferGeometry[] = [];
   for (let k = 0; k < 7; k++) {
-    const b = new THREE.BoxGeometry(0.62, 0.04, 0.6, 1, 1, 1);
-    b.translate(k % 2 === 0 ? -0.1 : 0.1, -0.78 + k * 0.26, 0);
-    parts.push(b);
+    const d = new THREE.CylinderGeometry(0.3, 0.3, 0.035, 20, 1);
+    d.scale(1.05, 1, 0.95);
+    d.translate(k % 2 === 0 ? -0.09 : 0.09, -0.78 + k * 0.26, 0);
+    d.deleteAttribute('uv');
+    parts.push(d);
   }
   return mergeGeometries(parts);
 }
@@ -92,7 +94,12 @@ export function nucleusShellGeometry(offset: number) {
  * so the low-poly shapes read as rounded particles instead of crystals.
  */
 export function ribosomeGeometry(detail: 0 | 1) {
-  const g = mergeVertices(new THREE.IcosahedronGeometry(1, detail));
+  // Drop the flat per-face normals and UVs first, otherwise no vertices are shared and nothing merges.
+  const base = new THREE.IcosahedronGeometry(1, detail);
+  base.deleteAttribute('normal');
+  base.deleteAttribute('uv');
+  const g = mergeVertices(base);
+  base.dispose();
   g.computeVertexNormals();
   return g;
 }

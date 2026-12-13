@@ -25,7 +25,8 @@ An interactive, living biology encyclopedia: a 3D animal cell, a bacterial cell,
 - `app/src/sim/`: every simulation implements `EducationalModel` (pure `step`, randomness only via `createRng(state.rngState)`), is added to `MODELS` in `registry.ts`, and runs through `SimRuntime` / `useSimulation`. Never step a model from a render loop directly.
 - `app/src/scenes/animal-cell/`: the ported cell (layout, geometry, materials, picking, store). Page-side UI lives in `app/src/routes/animal-cell/` and must not import three. Debug: `/cells/animal?debug` exposes `window.__BIOSPHERE_DEBUG__` (used by e2e).
 - `spikes/lookdev-cell/`: throwaway look-dev prototype, now fully ported (don't grow it). Run `npm --prefix spikes/lookdev-cell run dev` (port 5300).
-- `docs/`: decisions, roadmap, prompts, specs, research, review queue, archive of the original 30-day library.
+- `docs/`: decisions, roadmap, prompts, specs (incl. `06_3D_STYLE_GUIDE.md`, the look every scene follows), research, review queue, archive of the original 30-day library.
+- `.github/workflows/ci.yml`: CI on every push; deploys `app/dist` to GitHub Pages from `main` with `BIOSPHERE_BASE=/<repo>/`.
 
 ## Working style
 - Zach prefers big chunks per session with one verification pass at the end, over many small tested steps.

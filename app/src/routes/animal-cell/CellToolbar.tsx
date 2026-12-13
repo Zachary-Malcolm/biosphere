@@ -75,7 +75,7 @@ export function ScaleBadge() {
   return (
     <div className="scale-badge" aria-live="polite">
       {trueScale
-        ? 'True scale: ribosomes and microtubules at real size (~25 nm), almost invisible'
+        ? 'True scale: microtubules (~25 nm across) and ribosomes at real size, almost invisible'
         : 'Teaching scale: ribosomes and microtubules drawn ~4× larger · cell ≈ 20 µm'}
     </div>
   );

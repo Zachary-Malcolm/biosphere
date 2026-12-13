@@ -2,7 +2,6 @@ import type { RouteObject } from 'react-router';
 import { AppShell } from './app/AppShell';
 import HomePage from './routes/HomePage';
 import ProcessesPage from './routes/ProcessesPage';
-import AboutModelsPage from './routes/AboutModelsPage';
 import { PlaceholderPage } from './routes/PlaceholderPage';
 import { NotFoundPage, RouteError } from './routes/NotFoundPage';
 
@@ -34,7 +33,10 @@ export const routes: RouteObject[] = [
       { path: 'processes', element: <ProcessesPage /> },
       { path: 'studio', element: <PlaceholderPage to="/studio" /> },
       { path: 'atlas', element: <PlaceholderPage to="/atlas" /> },
-      { path: 'about-models', element: <AboutModelsPage /> },
+      {
+        path: 'about-models',
+        lazy: async () => ({ Component: (await import('./routes/AboutModelsPage')).default }),
+      },
       // Developer tools: only in dev builds (the import is dropped from production bundles).
       ...(import.meta.env.DEV
         ? [

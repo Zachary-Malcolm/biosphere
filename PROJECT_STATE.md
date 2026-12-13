@@ -1,6 +1,6 @@
 # Project state
 
-- **Current milestone:** M1, Product foundation. M1.1 ✅ M1.2 ✅ M1.3 ✅ M1.4 ✅. Next: **M1.5 Style guide, About the Models, CI and deploy** (needs Zach's OK before creating a GitHub repo or enabling Pages) (`docs/prompts/M1.md`).
+- **Current milestone:** M1, Product foundation. M1.1 ✅ M1.2 ✅ M1.3 ✅ M1.4 ✅ M1.5 ✅ (built; the live URL waits on Zach's OK to create the GitHub repo). Next: **M2.1 Emphasis modes and declutter labels** (`docs/prompts/M2.md`).
 - **Last updated:** 2026-12-13
 
 ## Commands (run inside `app/`)
@@ -24,6 +24,20 @@
   - Motion preference store (`system` / `reduce` / `full`, localStorage only) plus `useReducedMotion()` (live OS query + override) and `useWebGLAvailable()`.
   - 3D foundation: `SceneCanvas` (the only renderer creation point: DPR clamp, tone mapping, local clipping, on-demand frameloop under reduced motion), `SceneErrorBoundary`, `FitCamera` (aspect-aware fit, spike finding #9) and the fresnel membrane material. The animal-cell preview shows the membrane only, lazy-loaded.
   - `FidelityBadge` (text + distinct border style per fidelity), `StageLayout` (stage + persistent panel; stacks below 1100 px), `ContentPage`, SVG favicon.
+
+## M1.5 (2026-12-13)
+- **Style guide** `docs/specs/06_3D_STYLE_GUIDE.md`: the look, colour legend (and that it is invented), material recipes, lighting rig, selection, label and camera rules, scale-badge wording, motion, performance budget, with do/don't screenshots captured from the app and the spike by `app/scripts/capture-style-guide.ts`.
+- **About the Models** (now a lazy route): educational-use disclaimer (not medical, not a lab protocol), fidelity labels, teaching vs true scale with real numbers, review statuses with live counts (16 source-checked, 0 expert-reviewed), how sources are chosen with live source-status counts, and every topic's sources and supported claims in expandable sections.
+- **CI + deploy** `.github/workflows/ci.yml`: on every push/PR runs lint, typecheck, `npm test` (content validation + Vitest), build and the full Playwright suite (Chromium). On `main` it rebuilds with `BIOSPHERE_BASE=/<repo>/`, adds the `404.html` SPA fallback and deploys to GitHub Pages. Vite `base` comes from `BIOSPHERE_BASE` (default `/`); the router basename and favicon follow it. Checked locally: a `/biosphere/` build serves deep links, lazy chunks and navigation with no console errors. **Not yet run on GitHub**: no repo exists.
+- **Polish found while capturing screenshots:** ribosome normals were never actually smoothed (mergeVertices can't merge while flat normals/UVs differ), so they still looked faceted; fixed. Cristae are now rounded discs instead of boxes. The selection rim is stronger (2.6) and whiter.
+- **Science fix:** the true-scale badge implied a ribosome is ~25 nm, and the About page said so. No Verified source gives a eukaryotic ribosome's size (a known gap), so both now say microtubules ~25 nm (S-BIO2E-4.5) and compare with the bacterial ribosome, 20–30 nm (S-CBBN-machines). Logged in REVIEW_QUEUE.
+- Bundle: entry **104 KB gzip**; the 16 records are now a shared `concepts` chunk (12 KB gzip) used by the cell and About pages; AboutModelsPage 2.5 KB; AnimalCellPage 4 KB; AnimalCellScene 324 KB. Budget: **42 draw calls / 243k triangles**.
+- Tests: **88 Vitest** (+4 About page: disclaimer, fidelity and scale, honest review counts, every concept's sources). **16 Playwright**.
+- README rewritten (run, test, build, deploy). **M2 prompts drafted** in `docs/prompts/M2.md` from what M1 actually built.
+
+### M1 gate
+- ✅ All 15 structures selectable with sourced content · ✅ keyboard-only path (e2e) · ✅ budgets met (42 / 243k).
+- ⏳ **Live URL and CI green**: waiting on Zach's OK to create the GitHub repo, push `main` and set Pages to "GitHub Actions".
 
 ## M1.4 (2026-12-13)
 - **Animal cell explorer** at `/cells/animal`: the spike is ported to `app/src/scenes/animal-cell/` (layout on the shared RNG, bit-identical; geometry; rim-highlight materials; `picking.ts`; Zustand `store.ts` holding `{conceptId, instance?: {point}}`). The panel reads the 16 concept records (summary, explanation, key terms, "About this part of the model" with scale/assumptions/limitations, related structures, sources, review status). The structure list is grouped by function.
@@ -60,7 +74,6 @@
 ## Known issues / deferred
 - Entry chunk at 105 KB gzip is acceptable but worth trimming later (check React Router's size in M2).
 - All-labels mode replaced by emphasis modes and declutter labels in M2.
-- The drei dependency is installed but not yet used by the app (CameraControls and Html arrive in M1.4).
 
 ## Scientific questions needing review
 - Source gaps in `docs/research/SOURCE_LIBRARY.md`: amoeba locomotion and phagocytosis, the ATP convention, the Gram-negative envelope, the representative bacterium. Four NCBI Bookshelf books are Blocked (CAPTCHA) and need a human check.
@@ -70,4 +83,4 @@
 1. Name check for "BIOSPHERE" before any public launch.
 2. Choose a low-end test device.
 3. Any potential biology reviewer.
-4. Approval before creating a GitHub repo or enabling Pages (M1.5).
+4. Approval to create the GitHub repo, push `main` and enable Pages (M1 gate). Public or private repo? (Pages on a private repo needs a paid plan.)

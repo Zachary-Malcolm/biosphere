@@ -3,6 +3,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  // GitHub Pages serves the site from /<repo>/; CI sets BIOSPHERE_BASE. Local dev and e2e use /.
+  base: process.env.BIOSPHERE_BASE ?? '/',
   plugins: [react()],
   build: {
     // three.js lives only in lazily loaded 3D route chunks; warn if any chunk balloons beyond that.
