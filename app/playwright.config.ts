@@ -5,6 +5,8 @@ export default defineConfig({
   testDir: './e2e',
   timeout: 30_000,
   fullyParallel: true,
+  // CI renders WebGL in software; parallel 3D tests starve each other on a 2-core runner.
+  workers: process.env.CI ? 1 : undefined,
   reporter: [['list']],
   use: {
     baseURL: 'http://localhost:5311',

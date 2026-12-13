@@ -34,6 +34,10 @@ async function openWith3D(page: Page) {
   return true;
 }
 
+// CI runners have no GPU: WebGL runs in software (SwiftShader), several times slower than a laptop.
+const SLOW = process.env.CI ? 3 : 1;
+test.describe.configure({ timeout: 40_000 * SLOW });
+
 const dbg = <T>(page: Page, fn: (d: Debug) => T) =>
   page.evaluate(
     (src) => new Function('d', `return (${src})(d)`)(window.__BIOSPHERE_DEBUG__),
@@ -59,7 +63,9 @@ test('journey: select mitochondria from the list, read it, clear, reset the view
   await expect(article.getByRole('heading', { level: 2, name: 'Animal cell' })).toBeVisible();
 
   // The camera framed the mitochondrion, so it has moved away from home. R brings it back.
-  await expect.poll(() => dbg(page, (d) => d.camera().position)).not.toEqual(home);
+  await expect
+    .poll(() => dbg(page, (d) => d.camera().position), { timeout: 10_000 * SLOW })
+    .not.toEqual(home);
   await page.keyboard.press('r');
   await expect
     .poll(
@@ -67,7 +73,7 @@ test('journey: select mitochondria from the list, read it, clear, reset the view
         const p = await dbg(page, (d) => d.camera().position);
         return Math.hypot(p[0] - home[0], p[1] - home[1], p[2] - home[2]);
       },
-      { timeout: 8_000 },
+      { timeout: 8_000 * SLOW },
     )
     .toBeLessThan(0.05);
 
@@ -109,17 +115,21 @@ test('scene frees its GPU geometries when unmounted (5 cycles)', async ({ page }
   if (!(await openWith3D(page))) return;
   const geometries = () => dbg(page, (d) => d.stats().geometries);
 
+  const poll = { timeout: 10_000 * SLOW };
+  // Stats only refresh when a frame renders, so wait for the drop rather than a fixed delay.
+  const mountedAtStart = await geometries();
   await dbg(page, (d) => d.setSceneMounted(false));
-  await page.waitForTimeout(1200);
+  await expect.poll(geometries, poll).toBeLessThan(mountedAtStart);
+  await page.waitForTimeout(500 * SLOW);
   const baseline = await geometries();
   let mountedCount = 0;
 
   for (let i = 0; i < 5; i++) {
     await dbg(page, (d) => d.setSceneMounted(true));
-    await expect.poll(geometries, { timeout: 10_000 }).toBeGreaterThan(baseline);
+    await expect.poll(geometries, poll).toBeGreaterThan(baseline);
     mountedCount = await geometries();
     await dbg(page, (d) => d.setSceneMounted(false));
-    await expect.poll(geometries, { timeout: 10_000 }).toBe(baseline);
+    await expect.poll(geometries, poll).toBe(baseline);
   }
   test
     .info()
