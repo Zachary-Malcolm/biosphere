@@ -1,12 +1,12 @@
 # Project state
 
-- **Current milestone:** M1, Product foundation. M1.1 ✅ M1.2 ✅. Next: **M1.3 Simulation core** (`docs/prompts/M1.md`).
+- **Current milestone:** M1, Product foundation. M1.1 ✅ M1.2 ✅ M1.3 ✅. Next: **M1.4 Animal cell route (port the spike, apply its findings)** (`docs/prompts/M1.md`).
 - **Last updated:** 2026-12-13
 
 ## Commands (run inside `app/`)
 | Task | Command |
 |---|---|
-| Dev server | `npm run dev` → http://localhost:5310 (workspace launch entry: `biosphere`) |
+| Dev server | `npm run dev` → http://localhost:5310 (workspace launch entry: `biosphere`). Dev-only runtime page: `/dev/sim` |
 | Unit + component tests | `npm test` (runs `validate:content` first, then Vitest) |
 | Content validation | `npm run validate:content` (schema, IDs, related links, sources, registry ↔ SOURCE_LIBRARY.md) |
 | End-to-end smoke | `npm run test:e2e` (Playwright; builds, serves on :5311, uses local Microsoft Edge via `channel: 'msedge'`, so there's no browser download. Set `PW_CHANNEL=chromium` in CI after `npx playwright install chromium`.) |
@@ -24,6 +24,13 @@
   - Motion preference store (`system` / `reduce` / `full`, localStorage only) plus `useReducedMotion()` (live OS query + override) and `useWebGLAvailable()`.
   - 3D foundation: `SceneCanvas` (the only renderer creation point: DPR clamp, tone mapping, local clipping, on-demand frameloop under reduced motion), `SceneErrorBoundary`, `FitCamera` (aspect-aware fit, spike finding #9) and the fresnel membrane material. The animal-cell preview shows the membrane only, lazy-loaded.
   - `FidelityBadge` (text + distinct border style per fidelity), `StageLayout` (stage + persistent panel; stacks below 1100 px), `ContentPage`, SVG favicon.
+
+## M1.3 (2026-12-13)
+- Simulation core in `app/src/sim/`: `rng.ts` (mulberry32, bit-identical to the spike, with range/int/pick/normal/chance, resumable from stored state so `step` stays pure, `hashSeed` for text seeds); `contract.ts` (`EducationalModel<S,P,O>`, metadata with fidelity, unit-carrying parameters and outputs, update rule, assumptions, limitations, sources, validation notes; `validateAgainstSpecs`, `defaultParameters`); `runtime.ts` (`SimRuntime`: fixed 1/60 step accumulator, frame gaps clamped to 0.1 s, speed 0.25–4×, pause/play/step/reset-to-seed, parameter changes validated, sim time = steps × dt so there is no drift, UI notified ≤ 10 Hz plus once per action, starts paused so nothing moves until Play); `registry.ts` (`MODELS`, duplicate IDs throw); `useSimulation` hook (useSyncExternalStore on the throttled snapshot; 3D reads `runtime.getState()` per frame).
+- `<SimControls>`: Play/Pause, Step, Reset, speed toggles (aria-pressed), shortcuts listed on screen (Space, `.`, R, `[` `]`), which are ignored while typing or when a control has focus. `<SimDiagnostics>` renders only in dev.
+- `demo-decay`: abstract illustrative toy (no biological claim, no sources) on the dev-only `/dev/sim` page, which is excluded from production builds (verified: no trace in `dist`).
+- `validate:content` also checks every registered model's source IDs, assumptions and limitations.
+- Tests: **63 Vitest** (+31: rng ×6 including a spike-parity check, runtime ×13 covering determinism, 30 vs 120 fps parity, reset reproducibility, 0.1 s clamp, pause, step, speed scaling and clamping, no drift over 6,000 steps, ≤ 10 Hz notifications, stable snapshot, rejected params, paused-by-default, frame scheduler; registry ×3; demo model ×4; SimControls ×5). **11 Playwright** pass. Build sizes unchanged (entry 105 KB gzip).
 
 ## M1.2 (2026-12-13)
 - Content system in `app/src/content/`: zod `schema.ts` (spec 05 plus `level: structure`, defined key terms, paragraph explanations, `scaleNote`, source refs by ID with the claims each supports, `reviewedBy` required for expert_reviewed), `sources.ts` registry (36 sources: 27 verified, 4 blocked, 5 candidate) kept in step with SOURCE_LIBRARY.md, pure `validate.ts`, and `scripts/validate-content.ts`. A concept citing only non-verified sources fails, and only drafts may cite them at all.

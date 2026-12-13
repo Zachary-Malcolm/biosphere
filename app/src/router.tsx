@@ -35,6 +35,15 @@ export const routes: RouteObject[] = [
       { path: 'studio', element: <PlaceholderPage to="/studio" /> },
       { path: 'atlas', element: <PlaceholderPage to="/atlas" /> },
       { path: 'about-models', element: <AboutModelsPage /> },
+      // Developer tools: only in dev builds (the import is dropped from production bundles).
+      ...(import.meta.env.DEV
+        ? [
+            {
+              path: 'dev/sim',
+              lazy: async () => ({ Component: (await import('./routes/dev/DevSimPage')).default }),
+            },
+          ]
+        : []),
       { path: '*', element: <NotFoundPage /> },
     ],
   },
