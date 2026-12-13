@@ -93,7 +93,7 @@ describe('AppShell navigation', () => {
 
   it('animal cell page shows an honest fallback when WebGL is unavailable (jsdom has none)', async () => {
     renderAt('/cells/animal');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Animal cell' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Explore an animal cell' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '3D view unavailable' })).toBeInTheDocument();
   });
 });

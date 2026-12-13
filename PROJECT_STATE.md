@@ -1,6 +1,6 @@
 # Project state
 
-- **Current milestone:** M1, Product foundation. M1.1 ✅ M1.2 ✅ M1.3 ✅. Next: **M1.4 Animal cell route (port the spike, apply its findings)** (`docs/prompts/M1.md`).
+- **Current milestone:** M1, Product foundation. M1.1 ✅ M1.2 ✅ M1.3 ✅ M1.4 ✅. Next: **M1.5 Style guide, About the Models, CI and deploy** (needs Zach's OK before creating a GitHub repo or enabling Pages) (`docs/prompts/M1.md`).
 - **Last updated:** 2026-12-13
 
 ## Commands (run inside `app/`)
@@ -24,6 +24,16 @@
   - Motion preference store (`system` / `reduce` / `full`, localStorage only) plus `useReducedMotion()` (live OS query + override) and `useWebGLAvailable()`.
   - 3D foundation: `SceneCanvas` (the only renderer creation point: DPR clamp, tone mapping, local clipping, on-demand frameloop under reduced motion), `SceneErrorBoundary`, `FitCamera` (aspect-aware fit, spike finding #9) and the fresnel membrane material. The animal-cell preview shows the membrane only, lazy-loaded.
   - `FidelityBadge` (text + distinct border style per fidelity), `StageLayout` (stage + persistent panel; stacks below 1100 px), `ContentPage`, SVG favicon.
+
+## M1.4 (2026-12-13)
+- **Animal cell explorer** at `/cells/animal`: the spike is ported to `app/src/scenes/animal-cell/` (layout on the shared RNG, bit-identical; geometry; rim-highlight materials; `picking.ts`; Zustand `store.ts` holding `{conceptId, instance?: {point}}`). The panel reads the 16 concept records (summary, explanation, key terms, "About this part of the model" with scale/assumptions/limitations, related structures, sources, review status). The structure list is grouped by function.
+- Spike findings applied: **#3** selection is a fresnel rim (onBeforeCompile on the organelle material), not an emissive wash; bloom is tuned and off under reduced motion. **#4** ribosome LOD: up to 600 ribosomes within 3.5 µm of the camera use a smoothed 80-triangle mesh, the rest a smoothed 20-triangle mesh; dimmer ribosome material. **#8** clicking frames and labels the clicked instance; the list frames the representative one. **#9** aspect-aware home view (refits on resize until the learner moves the camera); the toolbar collapses into a "View" menu under 600 px. **#11** the scene is its own lazy chunk.
+- Kept: fresnel membrane, cutaway with clip-aware picking, true-scale toggle with an on-screen scale badge, keyboard (arrows and +/− only when the 3D view has focus; R, F and Esc anywhere except text fields), reduced motion (no organelle motion, instant camera moves, no bloom, demand frame loop), WebGL fallback (the structure list, each opening its concept; no "Frame" button without 3D).
+- **Bug fixed from the spike:** the nucleus shells were drawn at the cell centre, 1.7 µm away from their own pores, chromatin and ER (all built around NUC_C). They are now positioned at NUC_C, and a test pins the pores to the envelope.
+- **Performance (headless Edge, measured by the e2e test):** whole cell at home **42 draw calls / 236k triangles** (true scale 42 / 231k), within ≤ 60 / ≤ 300k. A unit test checks the worst case (600 near-LOD ribosomes) also stays ≤ 300k. **Memory:** mounting and unmounting the scene 5× returns `renderer.info.memory.geometries` to baseline every time (5 → 24 → 5). The debug hook `window.__BIOSPHERE_DEBUG__` exists only in dev or with `?debug` in the URL (read-only stats, camera, scene mount toggle). The perf readout shows in dev only.
+- Bundle: entry **105 KB gzip** (unchanged), AnimalCellPage 16 KB gzip, AnimalCellScene **324 KB gzip** (adds postprocessing for bloom; the spike's single chunk was 394 KB).
+- Tests: **84 Vitest** (+21: resolvePick ×9 covering pass-through, solid organelles and clipped hits; layout ×5 covering determinism, spike counts and pore placement; triangle budget ×2; store ×3; page fallback ×2). **16 Playwright** (+5: the M1.4 journey, the arrow-key focus rule, click-to-select in 3D, the 5-cycle memory test, the budget). All run with real WebGL in headless Edge.
+- Still open from the spike: group emphasis modes and edge labels (finding #5, M2); low-end device testing (finding #12).
 
 ## M1.3 (2026-12-13)
 - Simulation core in `app/src/sim/`: `rng.ts` (mulberry32, bit-identical to the spike, with range/int/pick/normal/chance, resumable from stored state so `step` stays pure, `hashSeed` for text seeds); `contract.ts` (`EducationalModel<S,P,O>`, metadata with fidelity, unit-carrying parameters and outputs, update rule, assumptions, limitations, sources, validation notes; `validateAgainstSpecs`, `defaultParameters`); `runtime.ts` (`SimRuntime`: fixed 1/60 step accumulator, frame gaps clamped to 0.1 s, speed 0.25–4×, pause/play/step/reset-to-seed, parameter changes validated, sim time = steps × dt so there is no drift, UI notified ≤ 10 Hz plus once per action, starts paused so nothing moves until Play); `registry.ts` (`MODELS`, duplicate IDs throw); `useSimulation` hook (useSyncExternalStore on the throttled snapshot; 3D reads `runtime.getState()` per frame).
@@ -49,7 +59,6 @@
 
 ## Known issues / deferred
 - Entry chunk at 105 KB gzip is acceptable but worth trimming later (check React Router's size in M2).
-- Spike findings to apply in M1.4: ribosome LOD, rim-style selection, mobile 3D toolbar, framing the clicked instance.
 - All-labels mode replaced by emphasis modes and declutter labels in M2.
 - The drei dependency is installed but not yet used by the app (CameraControls and Html arrive in M1.4).
 

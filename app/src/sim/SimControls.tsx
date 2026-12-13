@@ -1,18 +1,12 @@
 import { useEffect, useId } from 'react';
 import { SPEED_STEPS, type SimRuntime, type RuntimeSnapshot } from './runtime';
+import { hasModifier, isActivatable, isTextEntry } from '../lib/keyboard';
 import './sim.css';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyRuntime = SimRuntime<any, any, any>;
 
 const formatSpeed = (s: number) => (s === 0.25 ? '¼×' : s === 0.5 ? '½×' : `${s}×`);
-
-/** Keys that should never be hijacked: typing, and native activation of focused controls. */
-function isInteractive(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  if (target.isContentEditable) return true;
-  return ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A', 'SUMMARY'].includes(target.tagName);
-}
 
 /**
  * Play/pause, step, reset and speed for a simulation. Every control is a real <button> with a
@@ -34,7 +28,9 @@ export function SimControls({
   useEffect(() => {
     if (!shortcuts) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || isInteractive(e.target)) return;
+      if (hasModifier(e) || isTextEntry(e.target)) return;
+      // Space already activates a focused button or link; handling it here too would toggle twice.
+      if (e.key === ' ' && isActivatable(e.target)) return;
       switch (e.key) {
         case ' ':
           runtime.togglePlay();

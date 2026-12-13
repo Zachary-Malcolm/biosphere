@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     // three.js lives only in lazily loaded 3D route chunks; warn if any chunk balloons beyond that.
-    chunkSizeWarningLimit: 1100,
+    chunkSizeWarningLimit: 1300, // the lazy 3D chunk (three + R3F + drei + postprocessing) is ~1.2 MB raw, 324 KB gzip
   },
   test: {
     globals: true,
