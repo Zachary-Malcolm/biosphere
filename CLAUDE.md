@@ -20,7 +20,7 @@ An interactive, living biology encyclopedia: a 3D animal cell, a bacterial cell,
 - Performance budget for whole-cell scenes: ≤ 60 draw calls, ≤ 300k triangles; 3D routes are lazy-loaded.
 
 ## Layout
-- `app/`: the product (created in M1.1).
+- `app/`: the product. Inside it: `npm run dev` (:5310), `npm test`, `npm run test:e2e` (Playwright via local Edge), `npm run lint`, `npm run typecheck`, `npm run build`. Every WebGL scene goes through `src/three/SceneCanvas.tsx` and is lazy-loaded from its page.
 - `spikes/lookdev-cell/`: throwaway look-dev prototype (port from it, don't grow it). Run `npm --prefix spikes/lookdev-cell run dev` (port 5300).
 - `docs/`: decisions, roadmap, prompts, specs, research, review queue, archive of the original 30-day library.
 
