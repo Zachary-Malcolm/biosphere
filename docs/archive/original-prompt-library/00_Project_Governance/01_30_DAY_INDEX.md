@@ -1,0 +1,32 @@
+# 30-day prompt index
+
+- **Day 01 — Repository reconnaissance and product baseline** (Foundation): 6 prompts
+- **Day 02 — Core architecture and shared simulation runtime** (Foundation): 6 prompts
+- **Day 03 — 3D rendering foundation** (Foundation): 6 prompts
+- **Day 04 — Scientific content foundation** (Foundation): 6 prompts
+- **Day 05 — Animal cell: scene and anatomy** (Animal Cell): 6 prompts
+- **Day 06 — Animal cell: interactions and explanations** (Animal Cell): 6 prompts
+- **Day 07 — Animal cell: membrane and transport model** (Animal Cell): 6 prompts
+- **Day 08 — Animal cell: organelle process spotlights** (Animal Cell): 6 prompts
+- **Day 09 — Animal cell: polish and release gate** (Animal Cell): 6 prompts
+- **Day 10 — Bacterial cell: anatomy and comparison** (Bacterial Cell): 6 prompts
+- **Day 11 — Bacterial cell: behaviours and division** (Bacterial Cell): 6 prompts
+- **Day 12 — Amoeba: model design and geometry** (Protist Lab): 6 prompts
+- **Day 13 — Amoeba: experiments and polish** (Protist Lab): 6 prompts
+- **Day 14 — Cellular respiration: scientific storyboard** (Process Library): 6 prompts
+- **Day 15 — Cellular respiration: glycolysis and link reaction** (Process Library): 6 prompts
+- **Day 16 — Cellular respiration: citric acid cycle** (Process Library): 6 prompts
+- **Day 17 — Cellular respiration: oxidative phosphorylation** (Process Library): 6 prompts
+- **Day 18 — DNA lab: sequence and transcription** (Genetics Lab): 6 prompts
+- **Day 19 — DNA lab: translation and mutations** (Genetics Lab): 6 prompts
+- **Day 20 — Knowledge atlas and cross-scale navigation** (Knowledge Atlas): 6 prompts
+- **Day 21 — Experiment Studio and saved investigations** (Experiment Studio): 6 prompts
+- **Day 22 — Search, onboarding and learning journeys** (Product Integration): 6 prompts
+- **Day 23 — Visual polish and motion design** (Polish): 6 prompts
+- **Day 24 — Accessibility, performance and reliability** (Quality): 6 prompts
+- **Day 25 — Scientific review and evidence pass** (Quality): 6 prompts
+- **Day 26 — End-to-end journeys and bug fixing** (Release Prep): 6 prompts
+- **Day 27 — Release candidate and handover** (Release): 6 prompts
+- **Day 28 — Scientific data provenance and content operations** (Content Operations): 6 prompts
+- **Day 29 — Simulation calibration and model validation** (Model Validation): 6 prompts
+- **Day 30 — Deployment, observability and maintainability** (Release Engineering): 6 prompts
