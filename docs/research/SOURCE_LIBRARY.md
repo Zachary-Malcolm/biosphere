@@ -77,6 +77,10 @@ NCBI Taxonomy, "The Genetic Codes", last updated 23 Sep 2024. https://www.ncbi.n
 - AUG is the canonical initiator. The table also marks UUG and CUG as possible starts, and rare GUG starts are noted.
 - **Decision for the DNA lab:** start translation at AUG only, and say in the UI that alternative starts exist.
 
+| ID | Source | Supports |
+|---|---|---|
+| S-NCBI-GC | [The Genetic Codes](https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi?chapter=tgencodes) | Translation table 1; stop codons; AUG and alternative starts (see above). |
+
 ---
 
 ## Blocked (human check needed)
@@ -96,6 +100,14 @@ NCBI Bookshelf returned a reCAPTCHA check to the fetcher. Zach (or a later sessi
 | C-CV-2024 | "Contractile vacuoles: a rapidly expanding (and occasionally diminishing?) understanding", *Eur. J. Protistol.* 2024 (PMID 38688044; repository: https://scholarworks.uark.edu/biscpub/109) | Amoeba osmoregulation | Modern review of contractile vacuoles across eukaryotes in freshwater and soil protists. |
 | C-DOCAMPO-CVC | Docampo et al., review of acidocalcisomes and the contractile vacuole complex (https://pmc.ncbi.nlm.nih.gov/articles/PMC3818246/) | Osmoregulation detail | Open access. |
 | C-SCHAEFFER-1920 | Schaeffer, A. A. *Ameboid Movement* (1920), Project Gutenberg #55432 | History only | Outdated mechanism. Use only for historical framing, never as the current mechanism. |
+
+## Page checks for the animal-cell records (M1.2, 2026-12-13)
+Every claim in `app/src/content/concepts/animal-cell/` was checked against the live page (4.3, 4.4, 4.5, 5.1, 15.5). Things the pages do **not** say, so we must not claim them from these sources:
+- 4.3: nothing about whether the nucleolus has a membrane; no eukaryotic cell size range on this page (it is on 4.2); no count of mitochondria per cell (only that muscle cells have a very high concentration).
+- 4.4: lysosomes are not named as a destination of Golgi vesicles; no numeric lysosome pH; the word autophagy is not used; peroxisomes are not listed in the endomembrane system. **Do not cite the Figure 4.8 caption** ("most cells do not have lysosomes or centrosomes"), which contradicts the text.
+- 4.5: kinesin and dynein are not named (only myosin, on microfilaments). The page says microtubules originate at the centrosome, but that is animal-specific (plant cells have no centrosome).
+- 5.1: thickness 5–10 nm is stated. The page calls integral proteins "integrins", which is non-standard: say "integral proteins" and do not equate them with integrins.
+- 15.5: mammalian ribosomes are 40S + 60S = 80S (S values are not additive); no ribosome size in nm (we use the E. coli figure from S-CBBN-machines and say so).
 
 ## Known gaps (must be closed before the milestone that needs them)
 1. **Amoeba locomotion: a modern review** of amoeboid migration (actin polymerisation, myosin contraction, blebs) suitable for *Amoeba proteus* or for amoeboid cells in general. Needed by milestone M5.

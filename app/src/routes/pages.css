@@ -174,3 +174,4 @@
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-line);
 }
+.route-loading { padding: var(--space-6); color: var(--color-text-muted); }

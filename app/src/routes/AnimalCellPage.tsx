@@ -5,6 +5,10 @@ import { FidelityBadge } from '../components/FidelityBadge';
 import { useWebGLAvailable } from '../hooks/useWebGLAvailable';
 import { SceneErrorBoundary } from '../three/SceneErrorBoundary';
 import './pages.css';
+import { SourceList } from '../components/sources/SourceList';
+import { getConcept } from '../content/concepts';
+
+const CELL = getConcept('animal-cell');
 
 // three.js and the scene load only when this page is visited.
 const CellPreviewScene = lazy(() => import('../scenes/animal-cell/CellPreviewScene'));
@@ -69,6 +73,12 @@ export default function AnimalCellPage() {
               is an illustrative choice, not a measurement of a particular cell.
             </p>
           </div>
+          {CELL && (
+            <div className="panel-section">
+              <h2>Sources</h2>
+              <SourceList sources={CELL.sources} />
+            </div>
+          )}
         </>
       }
     />

@@ -1,13 +1,14 @@
 # Project state
 
-- **Current milestone:** M1, Product foundation. M1.1 ✅ done. Next: **M1.2 Content system and the 15 animal-cell records** (`docs/prompts/M1.md`).
+- **Current milestone:** M1, Product foundation. M1.1 ✅ M1.2 ✅. Next: **M1.3 Simulation core** (`docs/prompts/M1.md`).
 - **Last updated:** 2026-12-13
 
 ## Commands (run inside `app/`)
 | Task | Command |
 |---|---|
 | Dev server | `npm run dev` → http://localhost:5310 (workspace launch entry: `biosphere`) |
-| Unit + component tests | `npm test` (Vitest, jsdom) |
+| Unit + component tests | `npm test` (runs `validate:content` first, then Vitest) |
+| Content validation | `npm run validate:content` (schema, IDs, related links, sources, registry ↔ SOURCE_LIBRARY.md) |
 | End-to-end smoke | `npm run test:e2e` (Playwright; builds, serves on :5311, uses local Microsoft Edge via `channel: 'msedge'`, so there's no browser download. Set `PW_CHANNEL=chromium` in CI after `npx playwright install chromium`.) |
 | Lint / types / format | `npm run lint` · `npm run typecheck` · `npm run format` |
 | Production build | `npm run build` → `app/dist` |
@@ -23,6 +24,14 @@
   - Motion preference store (`system` / `reduce` / `full`, localStorage only) plus `useReducedMotion()` (live OS query + override) and `useWebGLAvailable()`.
   - 3D foundation: `SceneCanvas` (the only renderer creation point: DPR clamp, tone mapping, local clipping, on-demand frameloop under reduced motion), `SceneErrorBoundary`, `FitCamera` (aspect-aware fit, spike finding #9) and the fresnel membrane material. The animal-cell preview shows the membrane only, lazy-loaded.
   - `FidelityBadge` (text + distinct border style per fidelity), `StageLayout` (stage + persistent panel; stacks below 1100 px), `ContentPage`, SVG favicon.
+
+## M1.2 (2026-12-13)
+- Content system in `app/src/content/`: zod `schema.ts` (spec 05 plus `level: structure`, defined key terms, paragraph explanations, `scaleNote`, source refs by ID with the claims each supports, `reviewedBy` required for expert_reviewed), `sources.ts` registry (36 sources: 27 verified, 4 blocked, 5 candidate) kept in step with SOURCE_LIBRARY.md, pure `validate.ts`, and `scripts/validate-content.ts`. A concept citing only non-verified sources fails, and only drafts may cite them at all.
+- **16 records** (`concepts/animal-cell/`): the cell and its 15 structures, all written fresh, plain first sentence then detail, with defined key terms, assumptions, limitations and scale notes. **All 16 are `source_checked`:** every claim was checked against the live OpenStax / CBBN page by fetching it (findings recorded in SOURCE_LIBRARY.md). Claims the pages did not support were left out and queued.
+- `<Citation>` and `<SourceList>` (title link, book, publisher, locator, access date, status badge with distinct border, claims behind a disclosure). Shown on the animal cell page.
+- Content stays out of the home page: `/cells/animal` is now a lazy route (13 KB gzip), and zod is used only by the validator and tests (not bundled).
+- Tests: **32 Vitest** (+15: validator fixtures for broken related ID, unknown source, empty limitations, invalid review status, expert without reviewer, non-verified sources, duplicates/dates; real content passes; library parsing; SourceList ×4). **11 Playwright** still pass. Build: entry 331 KB / **105 KB gzip**, AnimalCellPage 44 KB / 13 KB gzip, CellPreviewScene 921 KB / 244 KB gzip.
+- CI wiring waits for M1.5 (no repo yet); `npm test` already runs the validator.
 
 ## Test and build results (M1.1)
 - `npm run lint` ✅ · `npm run typecheck` ✅

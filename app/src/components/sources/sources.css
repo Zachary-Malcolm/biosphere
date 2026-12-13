@@ -1,0 +1,64 @@
+.citation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+.citation__title {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.citation__meta {
+  flex-basis: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.citation__meta cite {
+  font-style: italic;
+}
+.citation--missing {
+  color: var(--color-danger);
+}
+
+/* Status badge: text plus a distinct border style, so it never relies on colour alone. */
+.source-status {
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+}
+.source-status--verified {
+  color: var(--color-success);
+}
+.source-status--candidate {
+  color: var(--color-text-muted);
+  border-style: dashed;
+}
+.source-status--blocked {
+  color: var(--color-warning);
+  border-style: dotted;
+}
+
+.source-list {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+}
+.source-list__supports {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+.source-list__supports summary {
+  cursor: pointer;
+  color: var(--color-text-muted);
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.source-list__supports ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+}

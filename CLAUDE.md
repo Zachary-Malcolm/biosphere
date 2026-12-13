@@ -21,6 +21,7 @@ An interactive, living biology encyclopedia: a 3D animal cell, a bacterial cell,
 
 ## Layout
 - `app/`: the product. Inside it: `npm run dev` (:5310), `npm test`, `npm run test:e2e` (Playwright via local Edge), `npm run lint`, `npm run typecheck`, `npm run build`. Every WebGL scene goes through `src/three/SceneCanvas.tsx` and is lazy-loaded from its page.
+- `app/src/content/`: concept records (`concepts/<area>/<id>.ts`, one file each, registered in `concepts/index.ts`) and the `sources.ts` registry. Every claim needs a `supports` line on a Verified source; run `npm run validate:content`. UI code imports types from `content/types.ts` so zod never reaches the bundle.
 - `spikes/lookdev-cell/`: throwaway look-dev prototype (port from it, don't grow it). Run `npm --prefix spikes/lookdev-cell run dev` (port 5300).
 - `docs/`: decisions, roadmap, prompts, specs, research, review queue, archive of the original 30-day library.
 
